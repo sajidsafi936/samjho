@@ -1,0 +1,80 @@
+:root {
+  color-scheme: light;
+  font-family:
+    "Source Sans 3",
+    "Noto Nastaliq Urdu",
+    "Noto Naskh Arabic",
+    "Segoe UI",
+    sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color: #24312c;
+  background: #f4efe6;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(1200px 500px at 10% -10%, #dceee6 0%, transparent 55%),
+    radial-gradient(900px 420px at 100% 0%, #f7e4c8 0%, transparent 50%),
+    #f4efe6;
+}
+
+h1,
+h2,
+h3 {
+  font-family: "Fraunces", "Noto Nastaliq Urdu", Georgia, serif;
+  font-weight: 600;
+}
+
+button,
+textarea,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+html[lang="ur"] body {
+  font-family:
+    "Noto Nastaliq Urdu",
+    "Noto Naskh Arabic",
+    "Source Sans 3",
+    sans-serif;
+  line-height: 2;
+}
+
+html[lang="ps"] body {
+  font-family:
+    "Noto Naskh Arabic",
+    "Source Sans 3",
+    sans-serif;
+}
+
+html[lang="ps"] h1,
+html[lang="ps"] h2,
+html[lang="ps"] h3,
+html[lang="ps"] .brand-mark {
+  font-family:
+    "Noto Naskh Arabic",
+    "Fraunces",
+    Georgia,
+    serif;
+}
