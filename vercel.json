@@ -1,0 +1,8 @@
+{
+  "installCommand": "npm install --include=dev --prefix client",
+  "buildCommand": "npm run build --prefix client",
+  "outputDirectory": "client/dist",
+  "functions": {
+    "api/explain.js": { "maxDuration": 30 }
+  }
+}
