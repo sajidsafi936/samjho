@@ -5,6 +5,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const __filename = fileURLToPath(import.meta.url);
 dotenv.config({ path: path.join(__dirname, "..", ".env") });
 dotenv.config({ path: path.join(__dirname, ".env") });
 
@@ -233,6 +234,10 @@ app.post("/api/explain", async (req, res) => {
   }
 });
 
-app.listen(PORT, () => {
-  console.log(`Samjho server listening on http://localhost:${PORT}`);
-});
+if (process.argv[1] && path.resolve(process.argv[1]) === __filename) {
+  app.listen(PORT, () => {
+    console.log(`Samjho server listening on http://localhost:${PORT}`);
+  });
+}
+
+export default app;
