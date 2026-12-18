@@ -121,8 +121,6 @@ async function callAi(documentText, language) {
     },
     body: JSON.stringify({
       model: OPENAI_MODEL,
-      temperature: 0.2,
-      response_format: { type: "json_object" },
       messages: [
         {
           role: "system",
@@ -232,6 +230,13 @@ app.post("/api/explain", async (req, res) => {
         "Something went wrong on our side. Check your connection and try again.",
     });
   }
+});
+
+const clientDist = path.join(__dirname, "..", "client", "dist");
+app.use(express.static(clientDist));
+app.use((req, res, next) => {
+  if (req.method !== "GET" || req.path.startsWith("/api")) return next();
+  res.sendFile(path.join(clientDist, "index.html"));
 });
 
 if (process.argv[1] && path.resolve(process.argv[1]) === __filename) {
