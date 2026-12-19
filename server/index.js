@@ -140,7 +140,17 @@ async function callAi(documentText, language) {
   if (!aiResponse.ok) {
     const apiMessage =
       payload?.error?.message || "The explanation service is busy right now.";
-    console.error("AI API error:", aiResponse.status, apiMessage);
+    console.error(
+  "AI API error:",
+  JSON.stringify(
+    {
+      status: aiResponse.status,
+      response: payload,
+    },
+    null,
+    2
+  )
+);
     return {
       ok: false,
       status: aiResponse.status,
